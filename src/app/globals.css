@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-afacad), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-brand: #00ab43;
+  --color-brand-dark: #009539;
+  --color-ink: #000000;
+  --color-muted: #4d4d4d;
+
+  --animate-word-in: word-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-word-out: word-out 0.4s cubic-bezier(0.55, 0, 1, 0.45) both;
+  --animate-copy-in: word-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.4em);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes word-out {
+    to {
+      opacity: 0;
+      transform: translateY(-0.3em);
+      filter: blur(6px);
+    }
+  }
+
+  /* Feature illustrations: each piece plays once and holds its end state.
+     Staggered animation-delays sequence the steps; a sequence runs when its
+     card scrolls into view and again on hover (see [data-play] below). */
+  --animate-rise: rise 0.6s ease-out both;
+  --animate-meter: meter 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-grow: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pick: pick 1.5s steps(1, end) both;
+  --animate-caret: caret 1s steps(1, end) 4;
+  --animate-vanish: vanish 0.25s ease-in both;
+
+  /* Typewriter: reveals a line one character at a time (see .typewriter). */
+  @keyframes type {
+    from {
+      max-width: 0;
+    }
+    to {
+      max-width: var(--type-width);
+    }
+  }
+
+  /* Shows an element that is hidden at rest, then fades it away. */
+  @keyframes vanish {
+    from {
+      opacity: 1;
+      visibility: visible;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes meter {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0.04);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  /* Autocomplete highlight stepping down two 24px rows, then settling. */
+  @keyframes pick {
+    0% {
+      transform: translateY(0);
+    }
+    33% {
+      transform: translateY(24px);
+    }
+    66%,
+    100% {
+      transform: translateY(48px);
+    }
+  }
+
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Hero partner logos: the row and its copies slide left by one copy's
+     width (a third of the track), then loop seamlessly. */
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(calc(-100% / 3));
+    }
+  }
+
+  /* Markets map: flag pins drop onto the map once it scrolls into view, then
+     a ring pulses out from each location. */
+  --animate-pin-drop: pin-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-beacon: beacon 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes pin-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes beacon {
+    from {
+      opacity: 0.8;
+      transform: scale(1);
+    }
+    70%,
+    to {
+      opacity: 0;
+      transform: scale(5);
+    }
+  }
+
+  /* Feature cards: two soft green glows drifting slowly at the bottom. */
+  --animate-glow-a: glow-a 16s ease-in-out infinite;
+  --animate-glow-b: glow-b 21s ease-in-out infinite;
+
+  @keyframes glow-a {
+    0%,
+    100% {
+      transform: translate3d(-8%, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(8%, -6%, 0) scale(1.1);
+    }
+  }
+
+  @keyframes glow-b {
+    0%,
+    100% {
+      transform: translate3d(10%, -4%, 0) scale(1.05);
+    }
+    50% {
+      transform: translate3d(-10%, 4%, 0) scale(0.95);
+    }
+  }
+}
+
+/* Typewriter for code lines; set --type-steps (characters), --type-duration
+   and --type-width on the element. */
+@utility typewriter {
+  animation: type var(--type-duration) steps(var(--type-steps), end) both;
+}
+
+/* AI-suggested tags: a barely-there wash with a green → light orange gradient
+   outline (an opaque padding-box layer over a gradient border-box layer). */
+@utility ai-tag {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(90deg, #f7fcf9, #fffbf6) padding-box,
+    linear-gradient(90deg, rgb(0 171 67 / 0.2), rgb(255 184 107 / 0.4))
+    border-box;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Feature illustrations (PlayOnView) hold their first frame until they scroll
+   into view, and drop their animations for a frame to replay on hover (or to
+   show the finished state with reduced motion). Unlayered, so these win over
+   Tailwind's animate-* utilities. */
+[data-play="waiting"] * {
+  animation-play-state: paused;
+}
+
+[data-play="false"] * {
+  animation-name: none;
+}
